@@ -11,6 +11,8 @@ const SearchBar = () => {
   useEffect(() => {
     if (location.pathname !== "/") {
       setIsSearchTriggered(true);
+    }else{
+      setIsSearchTriggered(false);
     }
 
     const currentInput = sessionStorage.getItem("input");
@@ -50,7 +52,6 @@ const SearchBar = () => {
           onChange={e => setInput(e.target.value)} onKeyDown={handleKeyDown}></input>
         <button onClick={handleSearch}> Search</button>
       </form>
-
     </div>
 
   )
