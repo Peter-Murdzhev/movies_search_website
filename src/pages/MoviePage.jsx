@@ -17,35 +17,9 @@ const MoviePage = () => {
   const [showToaster, setShowToaster] = useState(false);
 
   //production stage fetch
-  // useEffect(() => {
-  //   const fetchMovie = async () => {
-  //     const response = await fetch(`/api/tmdb-movie?id=${id}`);
-  //     const data = await response.json();
-
-  //     setMovie(data);
-  //     setActors(data.credits.cast?.slice(0, 10));
-  //     setReviews(data.reviews.results?.slice(0, 10));
-  //     const video = data.videos.results?.find(vid => vid.type === "Trailer" && vid.site === "YouTube");
-
-  //     if (video) {
-  //       setTrailerURL(`https://www.youtube.com/embed/${video.key}`);
-  //     }
-  //   }
-
-  //   fetchMovie();
-  // }, [id])
-
-  //dev stage fetch
-
   useEffect(() => {
     const fetchMovie = async () => {
-      const response = await
-        fetch(`https://api.themoviedb.org/3/movie/${id}?append_to_response=credits,reviews,videos`, {
-          headers: {
-            accept: "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
-          }
-        });
+      const response = await fetch(`/api/tmdb-movie?id=${id}`);
       const data = await response.json();
 
       setMovie(data);
@@ -60,6 +34,31 @@ const MoviePage = () => {
 
     fetchMovie();
   }, [id])
+
+  //dev stage fetch
+  // useEffect(() => {
+  //   const fetchMovie = async () => {
+  //     const response = await
+  //       fetch(`https://api.themoviedb.org/3/movie/${id}?append_to_response=credits,reviews,videos`, {
+  //         headers: {
+  //           accept: "application/json",
+  //           Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
+  //         }
+  //       });
+  //     const data = await response.json();
+
+  //     setMovie(data);
+  //     setActors(data.credits.cast?.slice(0, 10));
+  //     setReviews(data.reviews.results?.slice(0, 10));
+  //     const video = data.videos.results?.find(vid => vid.type === "Trailer" && vid.site === "YouTube");
+
+  //     if (video) {
+  //       setTrailerURL(`https://www.youtube.com/embed/${video.key}`);
+  //     }
+  //   }
+
+  //   fetchMovie();
+  // }, [id])
 
   useEffect(() => {
     if (movie) {

@@ -8,38 +8,37 @@ const MovieCardsBrowser = () => {
     const[loading, setLoading] = useState(true);
 
     //production stage fetch
-    // useEffect(() => {
-    //     const fixedInput = input.replace(/[.,/;:-]+/g, " ")
-
-    //     const fetchMovies = async () => {
-    //         const response = await fetch(`/api/tmdb-movies-search?query=${fixedInput}`);
-    //         const data = await response.json();
-    //         setMovies(data);
-    //     }
-
-    //     fetchMovies();
-    // }, [input])
-
-    //dev stage fetch
-
     useEffect(() => {
         const fixedInput = input.replace(/[.,/;:-]+/g, " ")
 
         const fetchMovies = async () => {
-            const response = await fetch(`https://api.themoviedb.org/3/search/movie?query=${fixedInput}`, {
-                headers: {
-                    accept: "application/json",
-                    Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
-                }
-            });
-
+            const response = await fetch(`/api/tmdb-movies-search?query=${fixedInput}`);
             const data = await response.json();
-            setMovies(data.results);
-            setLoading(false);
+            setMovies(data);
         }
 
         fetchMovies();
     }, [input])
+
+    //dev stage fetch
+    // useEffect(() => {
+    //     const fixedInput = input.replace(/[.,/;:-]+/g, " ")
+
+    //     const fetchMovies = async () => {
+    //         const response = await fetch(`https://api.themoviedb.org/3/search/movie?query=${fixedInput}`, {
+    //             headers: {
+    //                 accept: "application/json",
+    //                 Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
+    //             }
+    //         });
+
+    //         const data = await response.json();
+    //         setMovies(data.results);
+    //         setLoading(false);
+    //     }
+
+    //     fetchMovies();
+    // }, [input])
 
     return (
         <div className="movies">
