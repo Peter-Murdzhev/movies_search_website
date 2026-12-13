@@ -18,6 +18,7 @@ const FavouriteMoviesPage = () => {
         }
     }, [])
 
+    //production stage fetch
     useEffect(() => {
         if (!auth.session) {
             return;
@@ -46,29 +47,83 @@ const FavouriteMoviesPage = () => {
                     return;
                 }
 
-                const promises = moviesIds.map(id =>
-                    fetch(`https://api.themoviedb.org/3/movie/${id}`, {
-                        headers: {
-                            accept: "application/json",
-                            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
-                        }
-                    })
-                        .then(result => result.json())
-                )
+                const response = await fetch("/api/tmdb-favourites", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ moviesIds }),
+                })
 
-                const movies = await Promise.all(promises);
+                if(!response.ok){
+                    console.log("Error fetching movies");
+                    return;
+                }
 
-                setFavouriteMovies(movies);
-                localStorage.setItem("favourite_movies", JSON.stringify(movies));
+                const favourites = await response.json();
+
+                setFavouriteMovies(favourites);
+                localStorage.setItem("favourite_movies", JSON.stringify(favourites));
                 setLoading(false);
             } catch (error) {
                 console.log(error.message);
                 setLoading(false);
             }
         }
-
-        fetchMovies();
     }, [])
+
+    //dev stage fetch
+    // useEffect(() => {
+    //     if (!auth.session) {
+    //         return;
+    //     }
+
+    //     if (favouriteMovies.length > 0) {
+    //         setLoading(false);
+    //         return;
+    //     }
+
+    //     const fetchMovies = async () => {
+    //         try {
+    //             const { data, error } = await supabase
+    //                 .from("favourite_movies")
+    //                 .select("movie_id");
+
+    //             if (error) {
+    //                 console.log(error.message);
+    //             }
+
+    //             const moviesIds = data.map(row => row.movie_id)
+
+    //             if (moviesIds.length === 0) {
+    //                 setFavouriteMovies([]);
+    //                 setLoading(false);
+    //                 return;
+    //             }
+
+    //             const promises = moviesIds.map(id =>
+    //                 fetch(`https://api.themoviedb.org/3/movie/${id}`, {
+    //                     headers: {
+    //                         accept: "application/json",
+    //                         Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
+    //                     }
+    //                 })
+    //                     .then(result => result.json())
+    //             )
+
+    //             const movies = await Promise.all(promises);
+
+    //             setFavouriteMovies(movies);
+    //             localStorage.setItem("favourite_movies", JSON.stringify(movies));
+    //             setLoading(false);
+    //         } catch (error) {
+    //             console.log(error.message);
+    //             setLoading(false);
+    //         }
+    //     }
+
+    //     fetchMovies();
+    // }, [])
 
     const handleLogout = async () => {
         const { error } = await supabase.auth.signOut();

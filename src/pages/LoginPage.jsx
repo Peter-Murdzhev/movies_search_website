@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, replace } from 'react-router-dom'
 import { supabase } from '../supabaseClient/supabase-client'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -44,7 +44,7 @@ const LoginPage = () => {
             setError(error.message);
             return;
         } else {
-            navigate("/favourites")
+            navigate("/favourites", replace)
         }
     }
 

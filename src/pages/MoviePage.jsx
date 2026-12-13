@@ -6,6 +6,8 @@ import MediaDisplay from "../components/MediaDisplay";
 import { MdFavorite } from 'react-icons/md';
 import { supabase } from "../supabaseClient/supabase-client";
 import NotificationToaster from "../components/NotificationToaster";
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom'
 
 const MoviePage = () => {
   const { id } = useParams();
@@ -15,6 +17,8 @@ const MoviePage = () => {
   const [trailerURL, setTrailerURL] = useState("");
   const [isFavourite, setIsFavourite] = useState(false);
   const [showToaster, setShowToaster] = useState(false);
+  const auth = useAuth();
+  const navigate = useNavigate();
 
   //production stage fetch
   useEffect(() => {
@@ -67,6 +71,10 @@ const MoviePage = () => {
   }, [movie])
 
   useEffect(() => {
+    if (!auth.session) {
+      return;
+    }
+
     const checkFavourite = async () => {
       const { data, error } = await supabase
         .from("favourite_movies")
@@ -87,6 +95,11 @@ const MoviePage = () => {
   }, [movie])
 
   const toggleFavourite = async () => {
+    if (!auth.session) {
+      navigate("/login");
+      return;
+    }
+
     const favouriteMovies = JSON.parse(localStorage.getItem("favourite_movies"));
 
     if (!isFavourite) {
@@ -118,23 +131,23 @@ const MoviePage = () => {
         console.log(error.message);
       } else {
         localStorage.setItem("favourite_movies",
-           JSON.stringify(favouriteMovies.filter(m => m.id !== movie.id)));
-        setIsFavourite(false)
+          JSON.stringify(favouriteMovies.filter(m => m.id !== movie.id)));
+        setIsFavourite(false);
       }
     }
   }
 
-  useEffect(()=>{
-    if(!showToaster){
+  useEffect(() => {
+    if (!showToaster) {
       return;
     }
 
-    const timer = setTimeout(()=>{
+    const timer = setTimeout(() => {
       setShowToaster(false);
     }, 3000);
 
-    return ()=> clearTimeout(timer);
-  },[showToaster])
+    return () => clearTimeout(timer);
+  }, [showToaster])
 
   if (!movie) {
     return <Spinner />
@@ -142,7 +155,7 @@ const MoviePage = () => {
 
   return (
     <>
-      {showToaster && <NotificationToaster /> }
+      {showToaster && <NotificationToaster />}
 
       <div className="movie_page">
         <MdFavorite color={isFavourite ? "red" : "white"} className="favourites_icon"
