@@ -15,9 +15,9 @@ const LoginPage = () => {
 
     useEffect(() => {
         if (auth.session) {
-            navigate("/favourites")
+            navigate("/favourites", replace)
         }
-    }, [])
+    }, [navigate])
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;

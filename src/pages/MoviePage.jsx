@@ -103,7 +103,7 @@ const MoviePage = () => {
     const favouriteMovies = JSON.parse(localStorage.getItem("favourite_movies"));
 
     if (!isFavourite) {
-      if (favouriteMovies.length >= 39) {
+      if (favouriteMovies?.length >= 39) {
         setShowToaster(true);
         return;
       }

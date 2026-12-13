@@ -24,7 +24,7 @@ const FavouriteMoviesPage = () => {
             return;
         }
 
-        if (favouriteMovies.length > 0) {
+        if (favouriteMovies?.length > 0) {
             setLoading(false);
             return;
         }
@@ -41,7 +41,7 @@ const FavouriteMoviesPage = () => {
 
                 const moviesIds = data.map(row => row.movie_id)
 
-                if (moviesIds.length === 0) {
+                if (moviesIds?.length === 0) {
                     setFavouriteMovies([]);
                     setLoading(false);
                     return;
@@ -70,6 +70,8 @@ const FavouriteMoviesPage = () => {
                 setLoading(false);
             }
         }
+
+        fetchMovies();
     }, [])
 
     //dev stage fetch
