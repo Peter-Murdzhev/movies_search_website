@@ -193,6 +193,7 @@ body {
 
 .hero h1{
   font-size: 20px;
+  color: hsl(185, 83%, 43%);
 }
 
 .hero.search_active {
