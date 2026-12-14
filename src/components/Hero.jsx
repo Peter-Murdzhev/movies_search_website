@@ -12,7 +12,7 @@ const Hero = ({ isSearchTriggered, setIsSearchTriggered, setInput }) => {
          sessionStorage.removeItem("input");
          navigate("/");
       }}></img>
-      <h4>Search any movie info here</h4>
+      <h1>Search any movie information here</h1>
     </div>
   )
 }

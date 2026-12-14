@@ -191,6 +191,10 @@ body {
   width: 400px;
 }
 
+.hero h1{
+  font-size: 20px;
+}
+
 .hero.search_active {
   justify-content: center;
   align-items: center;
@@ -201,7 +205,7 @@ body {
   width: 150px;
 }
 
-.hero.search_active h4 {
+.hero.search_active h1 {
   display: none;
 }
 

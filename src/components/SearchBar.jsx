@@ -48,7 +48,7 @@ const SearchBar = () => {
       setInput={setInput} />
 
       <form className={`search_bar ${isSearchTriggered ? "search_active" : ""}`}>
-        <input type="text" value={input} placeholder="Enter movie name"
+        <input type="text" value={input} placeholder="Search for movies.."
           onChange={e => setInput(e.target.value)} onKeyDown={handleKeyDown}></input>
         <button onClick={handleSearch}> Search</button>
       </form>

@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient/supabase-client';
 import MovieCard from '../components/MovieCard';
+import SEO from "../components/SEO"
 
 const FavouriteMoviesPage = () => {
     const auth = useAuth();
@@ -55,7 +56,7 @@ const FavouriteMoviesPage = () => {
                     body: JSON.stringify({ moviesIds }),
                 })
 
-                if(!response.ok){
+                if (!response.ok) {
                     console.log("Error fetching movies");
                     return;
                 }
@@ -138,21 +139,30 @@ const FavouriteMoviesPage = () => {
     }
 
     return (
-        <div className="favourites_page">
-            <h1>Favourite Movies</h1>
-            <p>User: {auth.session?.user?.email}</p>
-            <button onClick={handleLogout}>Logout</button>
+        <>
+            <SEO
+                title="Favourite movies"
+                description="Saved movies."
+                path="/favourites"
+                noindex={true}
+            />
 
-            <div className="movies">
-                {
-                    favouriteMovies?.length > 0 ? favouriteMovies.map(movie => (
-                        <MovieCard key={movie.id} movie={movie} />
-                    )) : !loading && <p className="no_movies_message">
-                        No movies found</p>
-                }
+            <div className="favourites_page">
+                <h1>Favourite Movies</h1>
+                <p>User: {auth.session?.user?.email}</p>
+                <button onClick={handleLogout}>Logout</button>
+
+                <div className="movies">
+                    {
+                        favouriteMovies?.length > 0 ? favouriteMovies.map(movie => (
+                            <MovieCard key={movie.id} movie={movie} />
+                        )) : !loading && <p className="no_movies_message">
+                            No movies found</p>
+                    }
+                </div>
+
             </div>
-
-        </div>
+        </>
     )
 }
 

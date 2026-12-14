@@ -7,7 +7,8 @@ import { MdFavorite } from 'react-icons/md';
 import { supabase } from "../supabaseClient/supabase-client";
 import NotificationToaster from "../components/NotificationToaster";
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
+import SEO from "../components/SEO"
 
 const MoviePage = () => {
   const { id } = useParams();
@@ -155,6 +156,12 @@ const MoviePage = () => {
 
   return (
     <>
+      <SEO
+        title={`${movie.title} | Movies Finder Hub`}
+        description={`Browse ${movie.title}, explore it's story, cast, details and trailer on Movies Finder Hub`}
+        link={`/movie/${movie.id}`}
+     />
+
       {showToaster && <NotificationToaster />}
 
       <div className="movie_page">
