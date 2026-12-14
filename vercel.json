@@ -1,5 +1,9 @@
 {
     "rewrites": [
+         {
+            "source": "/sitemap.xml",
+            "destination": "/api/sitemap"
+        },
         {
             "source": "/api/(.*)",
             "destination": "/api/$1"
@@ -7,10 +11,6 @@
         {
             "source": "/(.*)",
             "destination": "/"
-        },
-        {
-            "source": "/sitemap.xml",
-            "destination": "/api/sitemap"
         }
     ]
 }
